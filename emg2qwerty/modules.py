@@ -288,7 +288,7 @@ class TDSLstmEncoder(nn.Module):
         # choose 320 for bidirectional because it is close enough in parameters to 512 with one direction
         hidden_size: int = 320,
         num_layers: int = 2,
-        dropout: float = 0.1,
+        dropout: float = 0.3,
         bidirectional: bool = False
     ) -> None:
         super().__init__()
