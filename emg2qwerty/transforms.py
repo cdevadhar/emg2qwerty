@@ -243,3 +243,17 @@ class SpecAugment:
 
         # (..., C, freq, T) -> (T, ..., C, freq)
         return x.movedim(-1, 0)
+
+
+@dataclass
+class DropChannels:
+
+    keep_channels: Sequence[int] = tuple(range(16))
+    keep_bands: Sequence[int] = (0, 1)
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        ch = [int(c) for c in self.keep_channels]
+        out = torch.zeros_like(tensor)
+        for b in self.keep_bands:
+            out[:, int(b), ch, :] = tensor[:, int(b), ch, :]
+        return out

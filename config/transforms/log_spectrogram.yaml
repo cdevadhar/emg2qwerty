@@ -25,16 +25,23 @@ specaug:
   n_freq_masks: 2
   freq_mask_param: 4
 
+drop_channels:
+  _target_: emg2qwerty.transforms.DropChannels
+  keep_channels: [0, 2, 4, 6, 8, 10, 12, 14]
+  keep_bands: [0, 1]
+
 transforms:
   train:
     - ${to_tensor}
     - ${band_rotation}
     - ${temporal_jitter}
     - ${logspec}
+    - ${drop_channels}
     - ${specaug}
 
   val:
     - ${to_tensor}
     - ${logspec}
+    - ${drop_channels}
 
   test: ${transforms.val}
