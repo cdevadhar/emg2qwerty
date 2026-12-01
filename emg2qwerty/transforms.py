@@ -123,7 +123,7 @@ class RandomBandRotation:
 class RandomNoise:
     std: float = 0.05
     def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
-        noise = torch.randn_like(tensor) * std
+        noise = torch.randn_like(tensor) * self.std * torch.std(tensor, dim=0, keepdim=True) 
         return tensor + noise
 
 
