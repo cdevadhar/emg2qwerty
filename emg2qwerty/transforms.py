@@ -119,6 +119,13 @@ class RandomBandRotation:
         offset = np.random.choice(self.offsets) if len(self.offsets) > 0 else 0
         return tensor.roll(offset, dims=self.channel_dim)
 
+@dataclass
+class RandomNoise:
+    std: float = 0.05
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        noise = torch.randn_like(tensor) * std
+        return tensor + noise
+
 
 @dataclass
 class TemporalAlignmentJitter:

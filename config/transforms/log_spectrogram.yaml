@@ -8,6 +8,10 @@ band_rotation:
   transform:
     _target_: emg2qwerty.transforms.RandomBandRotation
     offsets: [-1, 0, 1]
+  
+random_noise:
+  _target_: emg2qwerty.transforms.RandomNoise
+  std: 0.05
 
 temporal_jitter:
   _target_: emg2qwerty.transforms.TemporalAlignmentJitter
@@ -28,6 +32,7 @@ specaug:
 transforms:
   train:
     - ${to_tensor}
+    - ${random_noise}
     - ${band_rotation}
     - ${temporal_jitter}
     - ${logspec}
