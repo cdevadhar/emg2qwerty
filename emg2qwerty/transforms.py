@@ -257,3 +257,18 @@ class DropChannels:
         for b in self.keep_bands:
             out[:, int(b), ch, :] = tensor[:, int(b), ch, :]
         return out
+
+@dataclass
+class Decimate:
+    # simulates a lower sampling rate by removing the higher frequency signals, then resampling
+    factor: int = 1
+
+    def __call__(self, tensor: torch.Tensor) -> torch.Tensor:
+        if self.factor == 1:
+            return tensor
+        from scipy.signal import decimate
+
+        y = decimate(
+            tensor.float().numpy(), self.factor, ftype="fir", axis=0, zero_phase=True
+        )
+        return torch.from_numpy(y.copy()).float()

@@ -30,18 +30,22 @@ drop_channels:
   keep_channels: [0, 2, 4, 6, 8, 10, 12, 14]
   keep_bands: [0, 1]
 
+decimate:
+  _target_: emg2qwerty.transforms.Decimate
+  factor: 1
+
 transforms:
   train:
     - ${to_tensor}
     - ${band_rotation}
     - ${temporal_jitter}
+    - ${decimate}
     - ${logspec}
-    - ${drop_channels}
     - ${specaug}
 
   val:
     - ${to_tensor}
+    - ${decimate}
     - ${logspec}
-    - ${drop_channels}
 
   test: ${transforms.val}
