@@ -1,0 +1,7 @@
+- user=single_user
+- model=tds_LSTM_ctc
+- trainer.accelerator=gpu
+- trainer.devices=1
+- trainer.max_epochs=40
+- num_workers=3
+- +trainer.gradient_clip_val=1.0
