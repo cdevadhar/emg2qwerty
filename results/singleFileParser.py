@@ -1,7 +1,7 @@
 from tbparse import SummaryReader
 import matplotlib.pyplot as plt
 
-log_dir = "./logs/convonly_bilstm320_80ep/lightning_logs/version_0/events.out.tfevents.1796010149.VIK-DESKTOP"
+log_dir = "./logs/cnn_baseline_40ep/lightning_logs/version_0/events.out.tfevents.1795572585.instance-20261125-003600"
 # ./logs/convonly_bilstm320_80ep/lightning_logs/version_0/events.out.tfevents.1796010149.VIK-DESKTOP
 # ./logs/convonly_bilstm320_80ep/lightning_logs/version_0/events.out.tfevents.1796013376.VIK-DESKTOP
 # ./logs/convonly_bilstm320_80ep/lightning_logs/version_0/events.out.tfevents.1796013381.VIK-DESKTOP
@@ -13,7 +13,7 @@ df = reader.scalars
 print(df.head(30))
 
 train_loss = df[df["tag"] == "train/loss"]
-train_loss = train_loss[train_loss["step"] >= 100]
+train_loss = train_loss[train_loss["step"] >= 150]
 
 val_loss = df[df["tag"] == "val/loss"]
 val_loss = val_loss[val_loss["step"] >= 150]
@@ -30,7 +30,7 @@ plt.plot(steps, values, label="Training Loss")
 plt.plot(val_steps, val_values, label="Validation Loss")
 plt.xlabel("Step")
 plt.ylabel("Loss")
-plt.title("Training and Validation Loss")
+plt.title("Baseline Training and Validation Loss")
 plt.legend()
 plt.grid(True)
 plt.show()
@@ -52,7 +52,7 @@ plt.plot(cer_steps, cer_values, label="Training CER")
 plt.plot(cer_val_steps, cer_val_values, label="Validation CER")
 plt.xlabel("Step")
 plt.ylabel("CER (%)")
-plt.title("Training and Validation Character Error Rate")
+plt.title("Baseline Training and Validation Character Error Rate")
 plt.legend()
 plt.grid(True)
 plt.show()
