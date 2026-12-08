@@ -447,6 +447,7 @@ class TDSLstmConvCTCModule(pl.LightningModule):
                 block_channels=block_channels,
                 kernel_width=kernel_width,
             ),
+            nn.Dropout(0.2),
             TDSLstmEncoder(
                 num_features=num_features,
                 hidden_size=hidden_size,
@@ -589,6 +590,7 @@ class TDSLstmConvOnlyCTCModule(pl.LightningModule):
                 block_channels=block_channels,
                 kernel_width=kernel_width,
             ),
+            nn.Dropout(0.2),
             TDSLstmEncoder(
                 num_features=num_features,
                 hidden_size=hidden_size,
